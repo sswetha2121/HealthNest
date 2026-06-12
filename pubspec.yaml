@@ -1,0 +1,52 @@
+name: healthnest
+description: >
+  🌿 HealthNest — An Ayurvedic Wellness App offering home remedies,
+  meditation, skincare, reminders, nutrition, and personalized wellness tracking.
+
+# Keep 'none' during testing; remove or comment out when publishing to pub.dev
+publish_to: none
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.9.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # 🌿 UI & Core Essentials
+  cupertino_icons: ^1.0.8
+  percent_indicator: ^4.2.3
+
+  # 🌐 External Links & Networking
+  url_launcher: ^6.3.0
+  http: ^1.2.2
+
+  # 🔔 Local Notifications & Scheduling
+  flutter_local_notifications: ^18.0.1
+  timezone: ^0.10.1
+
+  # 🔥 Firebase Integration (Core + Auth)
+  firebase_core: ^3.9.0
+  firebase_auth: ^5.3.1
+
+  # 💾 Local Data Storage
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  path_provider: ^2.1.3
+
+  # 🎙️ Voice Recognition
+  speech_to_text: ^7.0.0
+
+  # 🔍 Fuzzy Search (for remedies & herbs lookup)
+  fuzzywuzzy: ^1.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+

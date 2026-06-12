@@ -1,0 +1,453 @@
+import 'package:flutter/material.dart';
+
+class SeasonalTipsPage extends StatefulWidget {
+  // 🔹 Made optional — no more required argument errors
+  final String? selectedDosha;
+
+  const SeasonalTipsPage({super.key, this.selectedDosha});
+
+  @override
+  State<SeasonalTipsPage> createState() => _SeasonalTipsPageState();
+}
+
+class _SeasonalTipsPageState extends State<SeasonalTipsPage> {
+  late String selectedDosha;
+  String searchQuery = '';
+
+  // 🌿 Ayurvedic seasonal tips data
+  final Map<String, List<Map<String, String>>> seasonalTips = {
+    'Vata': [
+      {'tip': 'Warm soups', 'benefit': 'Keeps body warm and hydrated', 'duration': '10 min'},
+      {'tip': 'Oil massage', 'benefit': 'Nourishes dry skin and soothes nerves', 'duration': '15 min'},
+      {'tip': 'Meditation', 'benefit': 'Calms the mind and reduces anxiety', 'duration': '10 min'},
+      {'tip': 'Ginger tea', 'benefit': 'Improves digestion and circulation', 'duration': '5 min'},
+      {'tip': 'Yoga Nidra', 'benefit': 'Promotes deep relaxation and rest', 'duration': '20 min'},
+      {'tip': 'Warm milk with nutmeg', 'benefit': 'Aids sleep and calms the nervous system', 'duration': '5 min'},
+      {'tip': 'Steamed vegetables', 'benefit': 'Easy to digest and grounding', 'duration': '15 min'},
+      {'tip': 'Abhyanga with sesame oil', 'benefit': 'Relieves dryness and fatigue', 'duration': '20 min'},
+      {'tip': 'Slow evening walk', 'benefit': 'Improves digestion and sleep quality', 'duration': '10 min'},
+      {'tip': 'Turmeric latte', 'benefit': 'Supports immunity and warmth', 'duration': '5 min'},
+      {'tip': 'Warm foot soak', 'benefit': 'Soothes tired feet and relaxes the body', 'duration': '10 min'},
+      {'tip': 'Nasya oil drops', 'benefit': 'Lubricates nasal passages and reduces Vata imbalance', 'duration': '3 min'},
+      {'tip': 'Breathing awareness', 'benefit': 'Increases calm and oxygen flow', 'duration': '5 min'},
+      {'tip': 'Cooked oats breakfast', 'benefit': 'Grounding and nourishing', 'duration': '10 min'},
+      {'tip': 'Sipping warm water', 'benefit': 'Aids digestion and reduces bloating', 'duration': '5 min'},
+      {'tip': 'Triphala at night', 'benefit': 'Improves digestion and detox', 'duration': '3 min'},
+      {'tip': 'Warm herbal bath', 'benefit': 'Relieves joint stiffness and relaxes muscles', 'duration': '15 min'},
+      {'tip': 'Early bedtime', 'benefit': 'Balances energy and prevents overthinking', 'duration': '0 min'},
+      {'tip': 'Almond oil scalp massage', 'benefit': 'Nourishes hair and relaxes nerves', 'duration': '10 min'},
+      {'tip': 'Avoid skipping meals', 'benefit': 'Maintains steady energy and reduces anxiety', 'duration': '0 min'},
+      {'tip': 'Cook with ghee', 'benefit': 'Lubricates joints and nourishes tissues', 'duration': '5 min'},
+      {'tip': 'Cinnamon tea', 'benefit': 'Improves circulation and warmth', 'duration': '5 min'},
+      {'tip': 'Grounding yoga poses', 'benefit': 'Stabilizes energy and enhances focus', 'duration': '15 min'},
+      {'tip': 'Soothing music', 'benefit': 'Relaxes the nervous system', 'duration': '10 min'},
+      {'tip': 'Avoid cold foods', 'benefit': 'Prevents dryness and irregular digestion', 'duration': '0 min'},
+      {'tip': 'Stewed apples', 'benefit': 'Gentle on digestion and nourishing', 'duration': '10 min'},
+      {'tip': 'Chyawanprash', 'benefit': 'Boosts immunity and vitality', 'duration': '3 min'},
+      {'tip': 'Daily routine (Dinacharya)', 'benefit': 'Brings rhythm and stability', 'duration': '15 min'},
+      {'tip': 'Anulom Vilom breathing', 'benefit': 'Balances the nervous system', 'duration': '10 min'},
+      {'tip': 'Avoid late nights', 'benefit': 'Prevents Vata aggravation', 'duration': '0 min'},
+      {'tip': 'Gentle stretching', 'benefit': 'Improves flexibility and circulation', 'duration': '10 min'},
+      {'tip': 'Use warming spices', 'benefit': 'Stimulates digestion and warmth', 'duration': '5 min'},
+      {'tip': 'Sesame oil pulling', 'benefit': 'Detoxifies mouth and strengthens gums', 'duration': '5 min'},
+      {'tip': 'Drink fennel tea', 'benefit': 'Reduces bloating and gas', 'duration': '5 min'},
+      {'tip': 'Avoid overexertion', 'benefit': 'Preserves energy and calmness', 'duration': '0 min'},
+      {'tip': 'Daily journaling', 'benefit': 'Clears mental clutter and improves focus', 'duration': '10 min'},
+      {'tip': 'Gratitude reflection', 'benefit': 'Improves positivity and stability', 'duration': '5 min'},
+      {'tip': 'Sunlight exposure', 'benefit': 'Enhances warmth and mood', 'duration': '15 min'},
+      {'tip': 'Avoid fasting', 'benefit': 'Keeps Vata stable and nourished', 'duration': '0 min'},
+      {'tip': 'Eat cooked grains', 'benefit': 'Grounding and easy to digest', 'duration': '10 min'},
+      {'tip': 'Warm vegetable soup dinner', 'benefit': 'Soothes digestion and promotes sleep', 'duration': '15 min'},
+      {'tip': 'Drink cumin water', 'benefit': 'Aids digestion and reduces gas', 'duration': '5 min'},
+      {'tip': 'Wear warm clothes', 'benefit': 'Protects from cold and dryness', 'duration': '0 min'},
+      {'tip': 'Avoid raw salads', 'benefit': 'Prevents bloating and digestive issues', 'duration': '0 min'},
+      {'tip': 'Self-reflection', 'benefit': 'Brings clarity and emotional grounding', 'duration': '10 min'},
+      {'tip': 'Spiced milk with cardamom', 'benefit': 'Nourishes body and improves sleep', 'duration': '5 min'},
+      {'tip': 'Keep regular sleep schedule', 'benefit': 'Supports mental calmness', 'duration': '0 min'},
+      {'tip': 'Body scan relaxation', 'benefit': 'Relieves tension and stress', 'duration': '10 min'},
+      {'tip': 'Avoid excess caffeine', 'benefit': 'Prevents restlessness and dehydration', 'duration': '0 min'},
+      {'tip': 'Herbal steam inhalation', 'benefit': 'Relieves congestion and dryness', 'duration': '5 min'},
+      {'tip': 'Take short naps', 'benefit': 'Restores energy without fatigue', 'duration': '15 min'},
+      {'tip': 'Avoid multitasking', 'benefit': 'Reduces stress and anxiety', 'duration': '0 min'},
+      {'tip': 'Daily pranayama', 'benefit': 'Balances mind and energy flow', 'duration': '10 min'},
+      {'tip': 'Eat sweet and oily foods moderately', 'benefit': 'Balances dryness and Vata energy', 'duration': '0 min'},
+      {'tip': 'Avoid loud noises', 'benefit': 'Calms sensitive Vata mind', 'duration': '0 min'},
+      {'tip': 'Massage soles before bed', 'benefit': 'Promotes relaxation and sleep', 'duration': '5 min'},
+      {'tip': 'Sitting meditation', 'benefit': 'Grounds racing thoughts', 'duration': '10 min'},
+      {'tip': 'Chamomile tea', 'benefit': 'Soothes nerves and supports sleep', 'duration': '5 min'},
+      {'tip': 'Keep a calm evening routine', 'benefit': 'Reduces restlessness before sleep', 'duration': '15 min'},
+      {'tip': 'Avoid skipping breakfast', 'benefit': 'Stabilizes mood and energy', 'duration': '0 min'},
+      {'tip': 'Avoid cold showers', 'benefit': 'Preserves warmth and circulation', 'duration': '0 min'},
+      {'tip': 'Drink golden milk at night', 'benefit': 'Enhances immunity and sleep', 'duration': '5 min'},
+      {'tip': 'Use essential oils (lavender)', 'benefit': 'Reduces anxiety and promotes calm', 'duration': '3 min'},
+      {'tip': 'Eat slowly and mindfully', 'benefit': 'Aids digestion and reduces gas', 'duration': '15 min'},
+      {'tip': 'Avoid raw food diets', 'benefit': 'Prevents dryness and weakness', 'duration': '0 min'},
+      {'tip': 'Keep warm feet and hands', 'benefit': 'Improves circulation', 'duration': '0 min'},
+      {'tip': 'Drink tulsi tea', 'benefit': 'Boosts immunity and clears lungs', 'duration': '5 min'},
+      {'tip': 'Cook with cinnamon and cloves', 'benefit': 'Improves digestion and warmth', 'duration': '5 min'},
+      {'tip': 'Avoid overthinking', 'benefit': 'Maintains mental balance', 'duration': '0 min'},
+      {'tip': 'Regular gentle exercise', 'benefit': 'Improves strength without strain', 'duration': '20 min'},
+      {'tip': 'Grounding foods (root veggies)', 'benefit': 'Stabilizes energy', 'duration': '10 min'},
+      {'tip': 'Avoid staying up late', 'benefit': 'Supports stable sleep cycle', 'duration': '0 min'},
+      {'tip': 'Drink herbal teas', 'benefit': 'Keeps hydration and warmth', 'duration': '10 min'},
+      {'tip': 'Smile therapy', 'benefit': 'Boosts endorphins and positivity', 'duration': '5 min'},
+      {'tip': 'Spiced rice with lentils (Khichdi)', 'benefit': 'Balances digestion', 'duration': '20 min'},
+      {'tip': 'Avoid strong winds and cold', 'benefit': 'Prevents Vata aggravation', 'duration': '0 min'},
+      {'tip': 'Use mild scents', 'benefit': 'Promotes calm and clarity', 'duration': '5 min'},
+      {'tip': 'Rest after meals', 'benefit': 'Improves nutrient absorption', 'duration': '10 min'},
+      {'tip': 'Regular meal timings', 'benefit': 'Balances appetite and energy', 'duration': '0 min'},
+      {'tip': 'Avoid excessive talking', 'benefit': 'Preserves mental energy', 'duration': '0 min'},
+      {'tip': 'Practice forgiveness', 'benefit': 'Reduces emotional Vata imbalance', 'duration': '5 min'},
+      {'tip': 'Eat warm spiced porridge', 'benefit': 'Grounding breakfast option', 'duration': '10 min'},
+      {'tip': 'Avoid ice drinks', 'benefit': 'Prevents slow digestion', 'duration': '0 min'},
+      {'tip': 'Stay near warmth', 'benefit': 'Balances cold and dry tendencies', 'duration': '0 min'},
+      {'tip': 'Read positive affirmations', 'benefit': 'Balances mood and self-awareness', 'duration': '5 min'},
+      {'tip': 'Drink warm herbal infusions', 'benefit': 'Hydrates without cooling body', 'duration': '10 min'},
+      {'tip': 'Restorative yoga', 'benefit': 'Calms nervous system', 'duration': '15 min'},
+      {'tip': 'Listen to calming sounds', 'benefit': 'Reduces Vata restlessness', 'duration': '10 min'},
+      {'tip': 'Keep regular schedule', 'benefit': 'Stabilizes body and mind', 'duration': '0 min'},
+      {'tip': 'Avoid skipping sleep', 'benefit': 'Prevents anxiety and fatigue', 'duration': '0 min'},
+      {'tip': 'Ground barefoot on earth', 'benefit': 'Absorbs natural energy', 'duration': '5 min'},
+      {'tip': 'Avoid overuse of screens', 'benefit': 'Calms overstimulation', 'duration': '0 min'},
+      {'tip': 'Stretch before bed', 'benefit': 'Releases daily tension', 'duration': '10 min'},
+      {'tip': 'Drink warm ginger water', 'benefit': 'Improves metabolism', 'duration': '5 min'},
+      {'tip': 'Follow peaceful bedtime routine', 'benefit': 'Supports deep rest', 'duration': '15 min'},
+      {'tip': 'Spend quiet time alone', 'benefit': 'Restores inner peace', 'duration': '10 min'},
+    ],
+    'Pitta': [
+      {'tip': 'Cooling foods', 'benefit': 'Reduces body heat and inflammation', 'duration': 'Meals'},
+      {'tip': 'Avoid direct sunlight', 'benefit': 'Prevents overheating and sunburn', 'duration': 'Daytime'},
+      {'tip': 'Mint water', 'benefit': 'Cools and refreshes the body', 'duration': '5 min'},
+      {'tip': 'Aloe vera juice', 'benefit': 'Soothes digestion and supports skin health', 'duration': '5 min'},
+      {'tip': 'Meditation near water', 'benefit': 'Balances internal fire and calms the mind', 'duration': '10 min'},
+      {'tip': 'Coconut water', 'benefit': 'Hydrates and naturally cools the system', 'duration': '5 min'},
+      {'tip': 'Avoid spicy food', 'benefit': 'Prevents acid reflux and irritation', 'duration': 'Meals'},
+      {'tip': 'Morning walks', 'benefit': 'Cools the mind and body before the day heats up', 'duration': '20 min'},
+      {'tip': 'Rose water mist', 'benefit': 'Soothes skin and refreshes senses', 'duration': '5 min'},
+      {'tip': 'Stay hydrated', 'benefit': 'Balances heat and improves energy', 'duration': 'Throughout the day'},
+      {'tip': 'Cucumber salad', 'benefit': 'Cools body and aids digestion', 'duration': '10 min'},
+      {'tip': 'Avoid arguments', 'benefit': 'Prevents emotional overheating', 'duration': '0 min'},
+      {'tip': 'Moonlight walk', 'benefit': 'Soothes Pitta emotions and body heat', 'duration': '15 min'},
+      {'tip': 'Coriander tea', 'benefit': 'Cools the liver and aids digestion', 'duration': '5 min'},
+      {'tip': 'Wear light cotton clothes', 'benefit': 'Keeps the body cool and breathable', 'duration': '0 min'},
+      {'tip': 'Avoid alcohol and caffeine', 'benefit': 'Reduces acidity and internal heat', 'duration': '0 min'},
+      {'tip': 'Shitali breathing', 'benefit': 'Cools the breath and mind instantly', 'duration': '5 min'},
+      {'tip': 'Sandalwood paste', 'benefit': 'Cools skin and reduces irritation', 'duration': '10 min'},
+      {'tip': 'Avoid skipping meals', 'benefit': 'Maintains blood sugar and calm energy', 'duration': '0 min'},
+      {'tip': 'Practice forgiveness', 'benefit': 'Reduces anger and irritability', 'duration': '10 min'},
+      {'tip': 'Avoid overworking', 'benefit': 'Prevents burnout and frustration', 'duration': '0 min'},
+      {'tip': 'Coconut oil massage', 'benefit': 'Cools and nourishes the body', 'duration': '15 min'},
+      {'tip': 'Spend time in nature', 'benefit': 'Grounds energy and reduces intensity', 'duration': '20 min'},
+      {'tip': 'Avoid excessive exercise', 'benefit': 'Prevents heat buildup in the body', 'duration': '0 min'},
+      {'tip': 'Eat sweet ripe fruits', 'benefit': 'Cools Pitta and aids hydration', 'duration': 'Snacks'},
+      {'tip': 'Drink fennel seed water', 'benefit': 'Soothes stomach and digestion', 'duration': '5 min'},
+      {'tip': 'Practice patience', 'benefit': 'Balances strong Pitta emotions', 'duration': 'Daily'},
+      {'tip': 'Avoid loud music', 'benefit': 'Reduces irritability and restlessness', 'duration': '0 min'},
+      {'tip': 'Chandranamaskar (Moon Salutation)', 'benefit': 'Balances Pitta energy through cooling movement', 'duration': '15 min'},
+      {'tip': 'Listen to calm music', 'benefit': 'Relaxes nervous system and emotions', 'duration': '10 min'},
+      {'tip': 'Avoid hot showers', 'benefit': 'Prevents overheating and skin dryness', 'duration': '0 min'},
+      {'tip': 'Coconut milk smoothie', 'benefit': 'Cools body and nourishes tissues', 'duration': '5 min'},
+      {'tip': 'Avoid fried foods', 'benefit': 'Prevents acidity and inflammation', 'duration': '0 min'},
+      {'tip': 'Practice gratitude', 'benefit': 'Softens ego and enhances compassion', 'duration': '5 min'},
+      {'tip': 'Spend time by lakes or rivers', 'benefit': 'Balances fire element with water', 'duration': '15 min'},
+      {'tip': 'Apply cool aloe gel', 'benefit': 'Soothes heat rash and irritation', 'duration': '5 min'},
+      {'tip': 'Take short breaks during work', 'benefit': 'Prevents burnout and frustration', 'duration': '5 min'},
+      {'tip': 'Avoid extreme competition', 'benefit': 'Calms mental fire', 'duration': '0 min'},
+      {'tip': 'Lavender essential oil', 'benefit': 'Cools emotions and relaxes nerves', 'duration': '3 min'},
+      {'tip': 'Cooling pranayama', 'benefit': 'Balances body heat through breath', 'duration': '10 min'},
+      {'tip': 'Avoid processed foods', 'benefit': 'Reduces liver stress and heat', 'duration': '0 min'},
+      {'tip': 'Coconut rice', 'benefit': 'Soothing and cooling meal for Pitta', 'duration': '15 min'},
+      {'tip': 'Avoid late-night work', 'benefit': 'Prevents anger and burnout', 'duration': '0 min'},
+      {'tip': 'Jasmine tea', 'benefit': 'Calms emotions and cools the system', 'duration': '5 min'},
+      {'tip': 'Swimming', 'benefit': 'Cools body temperature and relaxes muscles', 'duration': '20 min'},
+      {'tip': 'Rose petal tea', 'benefit': 'Soothes the heart and reduces irritability', 'duration': '5 min'},
+      {'tip': 'Eat slowly', 'benefit': 'Prevents acid buildup and overeating', 'duration': 'Meals'},
+      {'tip': 'Avoid working under direct sun', 'benefit': 'Prevents overheating', 'duration': 'Daytime'},
+      {'tip': 'Cool coconut chutney', 'benefit': 'Balances spice in meals', 'duration': '5 min'},
+      {'tip': 'Avoid excessive criticism', 'benefit': 'Promotes inner calm', 'duration': '0 min'},
+      {'tip': 'Drink buttermilk with cumin', 'benefit': 'Aids digestion and cools stomach', 'duration': '5 min'},
+      {'tip': 'Rest in shaded areas', 'benefit': 'Prevents body fatigue and dehydration', 'duration': '10 min'},
+      {'tip': 'Apply cucumber slices to eyes', 'benefit': 'Relieves burning and stress', 'duration': '10 min'},
+      {'tip': 'Avoid fast-paced environments', 'benefit': 'Prevents emotional overheating', 'duration': '0 min'},
+      {'tip': 'Wear light pastel colors', 'benefit': 'Cools mind and soothes mood', 'duration': '0 min'},
+      {'tip': 'Read inspirational books', 'benefit': 'Encourages calm reflection', 'duration': '10 min'},
+      {'tip': 'Avoid hot spices like chili', 'benefit': 'Prevents internal inflammation', 'duration': '0 min'},
+      {'tip': 'Drizzle ghee on food', 'benefit': 'Balances heat and nourishes tissues', 'duration': 'Meals'},
+      {'tip': 'Eat cooling grains like barley', 'benefit': 'Reduces acidity and heat', 'duration': 'Meals'},
+      {'tip': 'Avoid excessive judgment', 'benefit': 'Promotes emotional balance', 'duration': '0 min'},
+      {'tip': 'Use rose scent in room', 'benefit': 'Creates cooling and peaceful energy', 'duration': '5 min'},
+      {'tip': 'Avoid skipping rest days', 'benefit': 'Prevents irritation and fatigue', 'duration': '0 min'},
+      {'tip': 'Avoid staying hungry for long', 'benefit': 'Keeps emotions and Pitta balanced', 'duration': '0 min'},
+      {'tip': 'Coconut yogurt dessert', 'benefit': 'Cools digestion and satisfies sweet craving', 'duration': '10 min'},
+      {'tip': 'Stay near greenery', 'benefit': 'Balances heat and promotes calm', 'duration': '15 min'},
+      {'tip': 'Avoid conflict discussions at night', 'benefit': 'Prevents emotional heat', 'duration': '0 min'},
+      {'tip': 'Drizzle honey on fruits', 'benefit': 'Natural coolant with nutrients', 'duration': '5 min'},
+      {'tip': 'Practice humility', 'benefit': 'Soothes ego-driven Pitta energy', 'duration': 'Daily'},
+      {'tip': 'Avoid multitasking', 'benefit': 'Reduces frustration and mistakes', 'duration': '0 min'},
+      {'tip': 'Cooling cucumber raita', 'benefit': 'Balances spice and aids digestion', 'duration': '5 min'},
+      {'tip': 'Use coconut oil for cooking', 'benefit': 'Cools internal heat and supports digestion', 'duration': 'Meals'},
+      {'tip': 'Sleep by 10 PM', 'benefit': 'Prevents overheating and irritability', 'duration': 'Night'},
+      {'tip': 'Avoid intense debates', 'benefit': 'Maintains peace and patience', 'duration': '0 min'},
+      {'tip': 'Practice deep breathing', 'benefit': 'Cools down emotional heat', 'duration': '5 min'},
+      {'tip': 'Avoid sour foods', 'benefit': 'Reduces acid and irritability', 'duration': 'Meals'},
+      {'tip': 'Apply cool rose face mist', 'benefit': 'Hydrates and soothes skin', 'duration': '3 min'},
+      {'tip': 'Drink coriander-cumin-fennel water', 'benefit': 'Cools Pitta naturally', 'duration': '5 min'},
+      {'tip': 'Avoid overcommitment', 'benefit': 'Maintains emotional stability', 'duration': '0 min'},
+      {'tip': 'Include coconut and melon', 'benefit': 'Naturally reduce body heat', 'duration': 'Meals'},
+      {'tip': 'Take evening rest', 'benefit': 'Calms body after daytime heat', 'duration': '15 min'},
+      {'tip': 'Practice compassion daily', 'benefit': 'Softens fiery tendencies', 'duration': '10 min'},
+      {'tip': 'Apply aloe on scalp', 'benefit': 'Cools head and nourishes hair', 'duration': '10 min'},
+      {'tip': 'Stay away from conflicts', 'benefit': 'Keeps mental fire calm', 'duration': '0 min'},
+      {'tip': 'Coconut-date smoothie', 'benefit': 'Sweet, cooling and nourishing', 'duration': '5 min'},
+      {'tip': 'Avoid prolonged screen time', 'benefit': 'Prevents eye strain and irritation', 'duration': '0 min'},
+      {'tip': 'Sleep in a cool room', 'benefit': 'Improves rest quality', 'duration': 'Night'},
+      {'tip': 'Avoid loud environments', 'benefit': 'Maintains peace and clarity', 'duration': '0 min'},
+      {'tip': 'Eat regular meals', 'benefit': 'Balances metabolism and mood', 'duration': 'Meals'},
+      {'tip': 'Spend quiet time in shade', 'benefit': 'Restores inner coolness', 'duration': '10 min'},
+      {'tip': 'Add coriander to dishes', 'benefit': 'Natural cooling spice for Pitta', 'duration': 'Cooking'},
+      {'tip': 'Enjoy calming herbal tea', 'benefit': 'Relieves acidity and anger', 'duration': '5 min'},
+      {'tip': 'Avoid excessive ambition', 'benefit': 'Promotes harmony and patience', 'duration': '0 min'},
+      {'tip': 'Practice gentle yoga', 'benefit': 'Releases tension without heat buildup', 'duration': '20 min'},
+      {'tip': 'Spend time with loved ones', 'benefit': 'Soothes heart and emotions', 'duration': '15 min'},
+      {'tip': 'Avoid staying up late', 'benefit': 'Prevents anger and burnout', 'duration': 'Night'},
+      {'tip': 'Wear cool gemstones like pearl', 'benefit': 'Symbolically reduces inner heat', 'duration': 'Daily'},
+      {'tip': 'Smile more often', 'benefit': 'Releases emotional tension', 'duration': '0 min'},
+    ],
+
+    'Kapha': [
+      {'tip': 'Morning exercise', 'benefit': 'Boosts metabolism and energy', 'duration': '30 min'},
+      {'tip': 'Dry massage', 'benefit': 'Improves circulation and reduces sluggishness', 'duration': '10 min'},
+      {'tip': 'Ginger tea', 'benefit': 'Stimulates digestion and clears mucus', 'duration': '5 min'},
+      {'tip': 'Avoid heavy foods', 'benefit': 'Prevents lethargy and weight gain', 'duration': 'Meals'},
+      {'tip': 'Sun salutations', 'benefit': 'Energizes body and clears stagnation', 'duration': '15 min'},
+      {'tip': 'Wake up before sunrise', 'benefit': 'Increases alertness and vitality', 'duration': '0 min'},
+      {'tip': 'Avoid daytime naps', 'benefit': 'Prevents sluggishness and heaviness', 'duration': '0 min'},
+      {'tip': 'Use honey in moderation', 'benefit': 'Acts as a natural Kapha reducer', 'duration': 'Meals'},
+      {'tip': 'Spicy herbal tea', 'benefit': 'Stimulates metabolism and clears sinuses', 'duration': '5 min'},
+      {'tip': 'Brisk walking', 'benefit': 'Energizes and improves circulation', 'duration': '20 min'},
+      {'tip': 'Avoid cold drinks', 'benefit': 'Prevents congestion and sluggish digestion', 'duration': '0 min'},
+      {'tip': 'Incorporate bitter greens', 'benefit': 'Cleanses toxins and supports digestion', 'duration': 'Meals'},
+      {'tip': 'Practice deep breathing', 'benefit': 'Increases oxygen flow and clarity', 'duration': '5 min'},
+      {'tip': 'Use light oils like mustard', 'benefit': 'Warms body and boosts metabolism', 'duration': 'Cooking'},
+      {'tip': 'Avoid overeating', 'benefit': 'Prevents heaviness and slow metabolism', 'duration': 'Meals'},
+      {'tip': 'Inhale eucalyptus oil', 'benefit': 'Opens airways and clears mucus', 'duration': '5 min'},
+      {'tip': 'Practice laughter yoga', 'benefit': 'Lightens mood and boosts energy', 'duration': '10 min'},
+      {'tip': 'Avoid dairy at night', 'benefit': 'Prevents mucus buildup and heaviness', 'duration': 'Dinner'},
+      {'tip': 'Include black pepper', 'benefit': 'Stimulates digestion and clears Kapha', 'duration': 'Meals'},
+      {'tip': 'Try dry brushing', 'benefit': 'Removes toxins and stimulates lymph flow', 'duration': '10 min'},
+      {'tip': 'Stay active throughout the day', 'benefit': 'Prevents stagnation and fatigue', 'duration': 'All day'},
+      {'tip': 'Practice stimulating pranayama', 'benefit': 'Energizes body and clears lungs', 'duration': '10 min'},
+      {'tip': 'Avoid cold showers', 'benefit': 'Prevents congestion and chills', 'duration': '0 min'},
+      {'tip': 'Include warming spices', 'benefit': 'Improves circulation and digestion', 'duration': 'Meals'},
+      {'tip': 'Dance or move freely', 'benefit': 'Releases stagnant Kapha energy', 'duration': '20 min'},
+      {'tip': 'Drink warm lemon water', 'benefit': 'Flushes toxins and wakes digestion', 'duration': '5 min'},
+      {'tip': 'Avoid processed sugar', 'benefit': 'Prevents lethargy and mucus formation', 'duration': '0 min'},
+      {'tip': 'Take short breaks at work', 'benefit': 'Boosts alertness and reduces fatigue', 'duration': '5 min'},
+      {'tip': 'Practice light fasting', 'benefit': 'Cleanses body and boosts metabolism', 'duration': 'Morning'},
+      {'tip': 'Listen to uplifting music', 'benefit': 'Stimulates positivity and energy', 'duration': '10 min'},
+      {'tip': 'Stay in well-lit spaces', 'benefit': 'Prevents dullness and laziness', 'duration': 'All day'},
+      {'tip': 'Use invigorating scents', 'benefit': 'Awakens senses and uplifts mood', 'duration': '5 min'},
+      {'tip': 'Avoid excessive sleep', 'benefit': 'Prevents heaviness and dullness', 'duration': 'Night'},
+      {'tip': 'Try spicy soups', 'benefit': 'Warms body and clears sinuses', 'duration': '15 min'},
+      {'tip': 'Incorporate turmeric', 'benefit': 'Improves circulation and immunity', 'duration': 'Meals'},
+      {'tip': 'Practice gratitude journaling', 'benefit': 'Lightens emotions and mind', 'duration': '10 min'},
+      {'tip': 'Climb stairs instead of elevator', 'benefit': 'Encourages movement', 'duration': '5 min'},
+      {'tip': 'Use more dry and warm foods', 'benefit': 'Balances Kapha moisture', 'duration': 'Meals'},
+      {'tip': 'Drink herbal infusions', 'benefit': 'Reduces congestion and improves energy', 'duration': '5 min'},
+      {'tip': 'Avoid overeating sweets', 'benefit': 'Prevents heaviness and lethargy', 'duration': '0 min'},
+      {'tip': 'Do energizing yoga poses', 'benefit': 'Activates body and mind', 'duration': '20 min'},
+      {'tip': 'Eat dinner early', 'benefit': 'Prevents slow digestion and morning heaviness', 'duration': 'Evening'},
+      {'tip': 'Chew food slowly', 'benefit': 'Improves digestion and mindfulness', 'duration': 'Meals'},
+      {'tip': 'Avoid emotional eating', 'benefit': 'Maintains mental and digestive balance', 'duration': '0 min'},
+      {'tip': 'Warm foot soak with salt', 'benefit': 'Stimulates blood flow', 'duration': '10 min'},
+      {'tip': 'Spend time outdoors', 'benefit': 'Energizes and reduces stagnation', 'duration': '15 min'},
+      {'tip': 'Avoid fried foods', 'benefit': 'Prevents congestion and fatigue', 'duration': 'Meals'},
+      {'tip': 'Keep yourself warm', 'benefit': 'Prevents coldness and sluggishness', 'duration': 'Daily'},
+      {'tip': 'Avoid overeating at night', 'benefit': 'Supports metabolism and sleep', 'duration': 'Dinner'},
+      {'tip': 'Try black coffee occasionally', 'benefit': 'Stimulates Kapha digestion', 'duration': 'Morning'},
+      {'tip': 'Avoid dairy desserts', 'benefit': 'Prevents mucus and heaviness', 'duration': 'Evening'},
+      {'tip': 'Use raw honey in tea', 'benefit': 'Balances Kapha and reduces weight', 'duration': '5 min'},
+      {'tip': 'Practice daily affirmations', 'benefit': 'Inspires motivation and clarity', 'duration': '5 min'},
+      {'tip': 'Laugh often', 'benefit': 'Lifts mood and clears emotional stagnation', 'duration': '5 min'},
+      {'tip': 'Avoid deep-fried snacks', 'benefit': 'Reduces toxins and heaviness', 'duration': 'Meals'},
+      {'tip': 'Add chili or pepper to meals', 'benefit': 'Stimulates digestion', 'duration': 'Meals'},
+      {'tip': 'Stretch upon waking', 'benefit': 'Awakens body energy', 'duration': '5 min'},
+      {'tip': 'Engage in creative hobbies', 'benefit': 'Prevents monotony and dullness', 'duration': '15 min'},
+      {'tip': 'Avoid cold weather exposure', 'benefit': 'Prevents congestion', 'duration': '0 min'},
+      {'tip': 'Do daily household chores', 'benefit': 'Keeps body active and alert', 'duration': '30 min'},
+      {'tip': 'Practice Kapalabhati breathing', 'benefit': 'Cleanses sinuses and energizes body', 'duration': '10 min'},
+      {'tip': 'Eat light breakfasts', 'benefit': 'Prevents heaviness throughout day', 'duration': 'Morning'},
+      {'tip': 'Avoid overeating oily food', 'benefit': 'Supports liver and metabolism', 'duration': 'Meals'},
+      {'tip': 'Stay socially active', 'benefit': 'Prevents isolation and stagnation', 'duration': 'Daily'},
+      {'tip': 'Avoid emotional attachment', 'benefit': 'Promotes clarity and lightness', 'duration': '0 min'},
+      {'tip': 'Clean your space regularly', 'benefit': 'Improves focus and freshness', 'duration': '10 min'},
+      {'tip': 'Practice positive self-talk', 'benefit': 'Increases confidence and energy', 'duration': '5 min'},
+      {'tip': 'Avoid overeating bread and cheese', 'benefit': 'Prevents heaviness', 'duration': 'Meals'},
+      {'tip': 'Drink warm herbal teas', 'benefit': 'Reduces mucus and fatigue', 'duration': '5 min'},
+      {'tip': 'Include lentils and beans', 'benefit': 'Light protein source for Kapha', 'duration': 'Meals'},
+      {'tip': 'Use invigorating essential oils', 'benefit': 'Energizes and awakens senses', 'duration': '5 min'},
+      {'tip': 'Practice dynamic meditation', 'benefit': 'Releases emotional blockages', 'duration': '10 min'},
+      {'tip': 'Eat smaller portions', 'benefit': 'Prevents lethargy and improves digestion', 'duration': 'Meals'},
+      {'tip': 'Avoid cold leftovers', 'benefit': 'Prevents indigestion and mucus', 'duration': 'Meals'},
+      {'tip': 'Stay mentally engaged', 'benefit': 'Prevents dullness and laziness', 'duration': 'Daily'},
+      {'tip': 'Take stairs when possible', 'benefit': 'Adds activity and energy', 'duration': '5 min'},
+      {'tip': 'Avoid staying up late', 'benefit': 'Prevents sluggishness next morning', 'duration': 'Night'},
+      {'tip': 'Drink tulsi-ginger tea', 'benefit': 'Reduces cold and supports lungs', 'duration': '5 min'},
+      {'tip': 'Avoid excessive salt', 'benefit': 'Prevents water retention and heaviness', 'duration': 'Meals'},
+      {'tip': 'Do early morning breathing', 'benefit': 'Clears lungs and energizes body', 'duration': '10 min'},
+      {'tip': 'Read uplifting books', 'benefit': 'Stimulates motivation and clarity', 'duration': '15 min'},
+      {'tip': 'Try herbal steam inhalation', 'benefit': 'Opens sinuses and reduces Kapha', 'duration': '10 min'},
+      {'tip': 'Avoid over-resting', 'benefit': 'Prevents lethargy and apathy', 'duration': 'Daily'},
+      {'tip': 'Do short cardio sessions', 'benefit': 'Boosts circulation and metabolism', 'duration': '20 min'},
+      {'tip': 'Avoid dairy-based breakfast', 'benefit': 'Reduces heaviness', 'duration': 'Morning'},
+      {'tip': 'Eat spicy lentil soup', 'benefit': 'Balances mucus and digestion', 'duration': '15 min'},
+      {'tip': 'Keep warm feet', 'benefit': 'Improves blood circulation', 'duration': 'Daily'},
+      {'tip': 'Practice mindfulness', 'benefit': 'Balances emotional heaviness', 'duration': '10 min'},
+      {'tip': 'Avoid excessive water intake after meals', 'benefit': 'Maintains strong digestion', 'duration': 'Meals'},
+      {'tip': 'Stay optimistic', 'benefit': 'Lightens emotional energy', 'duration': 'Daily'},
+      {'tip': 'Drink cinnamon tea', 'benefit': 'Stimulates metabolism', 'duration': '5 min'},
+      {'tip': 'Avoid sugar cravings', 'benefit': 'Prevents energy crashes', 'duration': 'Daily'},
+      {'tip': 'Take part in group activities', 'benefit': 'Enhances enthusiasm and vitality', 'duration': '30 min'},
+      {'tip': 'Avoid excess screen time', 'benefit': 'Prevents lethargy and dullness', 'duration': '0 min'},
+      {'tip': 'Spend time in sunlight', 'benefit': 'Improves mood and energy', 'duration': '20 min'},
+      {'tip': 'Eat freshly cooked meals', 'benefit': 'Improves digestion and vitality', 'duration': 'Meals'},
+      {'tip': 'Avoid emotional suppression', 'benefit': 'Promotes light-heartedness', 'duration': 'Daily'},
+      {'tip': 'Try lemon-ginger water in morning', 'benefit': 'Activates metabolism', 'duration': '5 min'},
+      {'tip': 'Do household chores joyfully', 'benefit': 'Adds movement and lightness', 'duration': '30 min'},
+      {'tip': 'Laugh and engage socially', 'benefit': 'Prevents stagnation and dullness', 'duration': '15 min'},
+      {'tip': 'Avoid overeating snacks', 'benefit': 'Supports digestive health', 'duration': 'Daily'},
+      {'tip': 'Focus on gratitude', 'benefit': 'Uplifts heavy Kapha emotions', 'duration': '5 min'},
+    ],
+
+  };
+
+  @override
+  void initState() {
+    super.initState();
+    selectedDosha = widget.selectedDosha ?? 'Vata'; // Default to Vata
+  }
+
+  List<Map<String, String>> get filteredTips {
+    return seasonalTips[selectedDosha]!
+        .where((tip) =>
+    tip['tip']!.toLowerCase().contains(searchQuery.toLowerCase()) ||
+        tip['benefit']!.toLowerCase().contains(searchQuery.toLowerCase()))
+        .toList();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Scaffold(
+      backgroundColor: colorScheme.surface,
+      appBar: AppBar(
+        backgroundColor: colorScheme.primary,
+        foregroundColor: Colors.white,
+        title: const Text('Seasonal Tips'),
+        centerTitle: true,
+        elevation: 3,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(12.0),
+        child: Column(
+          children: [
+            // 🪷 Dropdown to select Dosha
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: colorScheme.secondary.withOpacity(0.2),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: DropdownButtonFormField<String>(
+                value: selectedDosha,
+                dropdownColor: colorScheme.surface,
+                decoration: const InputDecoration(
+                  labelText: 'Select Dosha',
+                  border: InputBorder.none,
+                ),
+                items: seasonalTips.keys
+                    .map((s) => DropdownMenuItem(value: s, child: Text(s)))
+                    .toList(),
+                onChanged: (val) {
+                  setState(() {
+                    selectedDosha = val!;
+                    searchQuery = '';
+                  });
+                },
+              ),
+            ),
+            const SizedBox(height: 12),
+
+            // 🔍 Search bar
+            TextField(
+              onChanged: (val) => setState(() => searchQuery = val),
+              decoration: InputDecoration(
+                hintText: 'Search tips...',
+                prefixIcon: const Icon(Icons.search),
+                filled: true,
+                fillColor: Colors.white,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+
+            // 🌿 Tips list
+            Expanded(
+              child: filteredTips.isEmpty
+                  ? const Center(
+                child: Text(
+                  'No tips found.',
+                  style: TextStyle(fontSize: 16, color: Colors.grey),
+                ),
+              )
+                  : ListView.builder(
+                itemCount: filteredTips.length,
+                itemBuilder: (context, index) {
+                  final tip = filteredTips[index];
+                  return Card(
+                    color: colorScheme.secondaryContainer.withOpacity(0.7),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
+                    elevation: 2,
+                    child: ExpansionTile(
+                      leading: Icon(Icons.spa, color: colorScheme.primary),
+                      title: Text(
+                        tip['tip']!,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          color: colorScheme.onSurface,
+                        ),
+                      ),
+                      subtitle: Text(
+                        'Duration: ${tip['duration']}',
+                        style: TextStyle(color: colorScheme.onSurface.withOpacity(0.6)),
+                      ),
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: Text(
+                            '💠 Benefit: ${tip['benefit']}',
+                            style: TextStyle(
+                              color: colorScheme.onSurface,
+                              height: 1.4,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
